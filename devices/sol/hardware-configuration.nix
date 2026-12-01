@@ -15,7 +15,7 @@
 
   # Hopefully fixes the RAM
   boot.kernelParams = [
-    "memmap=0x8$0x41ed18320,0x8$0x41ed1bb48"
+    "memmap=0x100000$0x140a00000"
   ];
 
   fileSystems = {

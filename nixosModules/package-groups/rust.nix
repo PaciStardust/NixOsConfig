@@ -14,6 +14,8 @@
       rustlings
       rustPlatform.bindgenHook
       rust-analyzer
+      clippy
+      rustfmt
     ];
   };
 }

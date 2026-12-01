@@ -28,7 +28,7 @@
   strdst-meta.package-groups-all.enable = true;
 
   home-manager.users.paci = {
-    home.stateVersion = "25.11";
+    home.stateVersion = "26.11";
 
     imports = [
       # inputs.plasma-manager.homeModules.plasma-manager

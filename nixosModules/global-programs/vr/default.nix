@@ -3,6 +3,7 @@
   config, 
   lib, 
   pkgs, 
+  self,
   ...
 }:{
   imports = [
@@ -36,6 +37,7 @@
       pkgs.oscavmgr
       pkgs.motoc
       pkgs.wayvr
+      self.packages.${pkgs.stdenv.hostPlatform.system}.vr-mode
     ];
 
     # PRESSURE_VESSEL_FILESYSTEMS_RW=$XDG_RUNTIME_DIR/wivrn/comp_ipc %command%
@@ -61,7 +63,7 @@
             }
           ];
           application = [
-            
+            self.packages.${pkgs.stdenv.hostPlatform.system}.vr-mode
           ];
           use-steamvr-lh = true;
           openvr-compat-path = "${pkgs.xrizer}/lib/xrizer";

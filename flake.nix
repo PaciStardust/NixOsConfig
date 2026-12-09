@@ -46,5 +46,13 @@
         ./devices/sol/configuration.nix
       ];
     };
+
+    nixosConfigurations.sagittarius = nixpkgs.lib.nixosSystem {
+      specialArgs = { inherit inputs; };
+      modules = [
+        home-manager.nixosModules.home-manager
+        ./devices/sagittarius/configuration.nix
+      ];
+    };
   };
 }

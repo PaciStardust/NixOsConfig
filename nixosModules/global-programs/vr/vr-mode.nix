@@ -20,11 +20,11 @@ let
   c_runInTerm = pkgs.writeShellScriptBin "runInTerm" ''
     echo Launching services...
     sleep 0.1
-    ${pkgs.gnome-terminal}/bin/gnome-terminal --tab --title=VR-Calibration -- ${s_calibration}/bin/calibration
+    ${pkgs.gnome-console}/bin/kgx --tab --title=VR-Calibration -- ${s_calibration}/bin/calibration
     sleep 0.1
-    ${pkgs.gnome-terminal}/bin/gnome-terminal --tab --title=VR-Overlay -- ${s_overlay}/bin/overlay
+    ${pkgs.gnome-console}/bin/kgx --tab --title=VR-Overlay -- ${s_overlay}/bin/overlay
     sleep 0.1
-    ${pkgs.gnome-terminal}/bin/gnome-terminal --tab --title=VR-FaceTracking -- ${s_vrcft}/bin/vrcft
+    ${pkgs.gnome-console}/bin/kgx --tab --title=VR-FaceTracking -- ${s_vrcft}/bin/vrcft
     sleep 0.1
     echo "Done!"
     read -p "Press enter to exit"
@@ -34,19 +34,19 @@ pkgs.stdenv.mkDerivation {
   pname = "vr-mode";
   version = "0.1.0";
 
-  src = pkgs.writeShellScriptBin "vr-mode" "${pkgs.gnome-terminal}/bin/gnome-terminal ${c_runInTerm}/bin/runInTerm";
+  src = pkgs.writeShellScriptBin "vr-mode" "${pkgs.gnome-console}/bin/kgx ${c_runInTerm}/bin/runInTerm";
 
   dontUnpack = true;
 
   runtimeDependencies = with pkgs; [
     bash
-    gnome-terminal
+    gnome-console
     motoc
     wayvr
     c_runInTerm
     s_calibration
     s_overlay
-    s_lh
+    s_vrcft
     oscavmgr
   ];
 
@@ -58,6 +58,8 @@ pkgs.stdenv.mkDerivation {
     makeWrapper
     copyDesktopItems
   ];
+
+  meta.mainProgram = "vr-mode";
 
   desktopItems = [
     (pkgs.makeDesktopItem {

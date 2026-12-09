@@ -1,10 +1,10 @@
 {
   config, 
   lib, 
+  pkgs,
   ...
 }:{
   options.strdst-core.nvidia.enable = lib.mkEnableOption "STRDST Core NVIDIA";
-  options.strdst-core.cuda.enable = lib.mkEnableOption "STRDST Core CUDA";
   
   config = lib.mkIf config.strdst-core.nvidia.enable {    
     boot.blacklistedKernelModules = [
@@ -22,5 +22,8 @@
     hardware.opengl = {
       enable = true;
     };
+    environment.systemPackages = with pkgs; [
+      cudaPackages.cudatoolkit
+    ];
   };
 }

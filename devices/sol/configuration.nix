@@ -38,8 +38,4 @@
   };
 
   strdst-global-programs.docker.enable = true;
-
-  environment.systemPackages = with pkgs; [
-    cudaPackages.cudatoolkit
-  ];
 }

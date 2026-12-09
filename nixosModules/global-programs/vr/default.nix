@@ -2,10 +2,12 @@
 {
   config, 
   lib, 
-  pkgs, 
-  self,
+  pkgs,
   ...
-}:{
+}:
+let
+  vr-mode = import ./vr-mode.nix { inherit pkgs; inherit lib; };
+in {
   options.strdst-global-programs.vr.enable = lib.mkEnableOption "STRDST VR";
   
   config = lib.mkIf config.strdst-global-programs.vr.enable {
@@ -33,7 +35,7 @@
       pkgs.oscavmgr
       pkgs.motoc
       pkgs.wayvr
-      import ./vr-mode.nix { inherit pkgs; inherit lib; }
+      vr-mode
     ];
 
     # PRESSURE_VESSEL_FILESYSTEMS_RW=$XDG_RUNTIME_DIR/wivrn/comp_ipc %command%
@@ -59,7 +61,7 @@
             }
           ];
           application = [
-            self.packages.${pkgs.stdenv.hostPlatform.system}.vr-mode
+            vr-mode
           ];
           use-steamvr-lh = true;
           openvr-compat-path = "${pkgs.xrizer}/lib/xrizer";

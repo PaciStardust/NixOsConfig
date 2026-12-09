@@ -6,10 +6,6 @@
   self,
   ...
 }:{
-  imports = [
-    ./vr-mode.nix
-  ];
-
   options.strdst-global-programs.vr.enable = lib.mkEnableOption "STRDST VR";
   
   config = lib.mkIf config.strdst-global-programs.vr.enable {
@@ -37,7 +33,7 @@
       pkgs.oscavmgr
       pkgs.motoc
       pkgs.wayvr
-      self.packages.${pkgs.stdenv.hostPlatform.system}.vr-mode
+      import ./vr-mode.nix { inherit pkgs; inherit lib; }
     ];
 
     # PRESSURE_VESSEL_FILESYSTEMS_RW=$XDG_RUNTIME_DIR/wivrn/comp_ipc %command%
@@ -69,17 +65,17 @@
           openvr-compat-path = "${pkgs.xrizer}/lib/xrizer";
         };
       };
-
-      # Clicking "applications" crashes in wlx-overlay-s because too many files
-      # This is an attempt at fixing
-      security.pam.loginLimits = [
-        {
-          domain = "*";
-          type = "soft";
-          item = "nofile";
-          value = "8192";
-        }
-      ];
     };
+
+    # Clicking "applications" crashes in wlx-overlay-s because too many files
+    # This is an attempt at fixing
+    security.pam.loginLimits = [
+      {
+        domain = "*";
+        type = "soft";
+        item = "nofile";
+        value = "8192";
+      }
+    ];
   };
 }

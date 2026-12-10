@@ -158,6 +158,9 @@
         close = [
           "<Alt>F4"
         ];
+        show-screenshot-ui = [
+          "<Shift><Super>s"
+        ];
       };
 
       "org/gnome/settings-daemon/plugins/media-keys" = {

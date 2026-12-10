@@ -10,7 +10,7 @@
     inputs.nixos-hardware.nixosModules.framework-13-7040-amd
   ];
 
-  networking.hostName = "sirius-nixos";
+  networking.hostName = "sirius";
   strdst-core.amd.enable = true;
 
   system.stateVersion = "25.11"; # Did you read the comment?

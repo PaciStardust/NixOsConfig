@@ -31,11 +31,11 @@
     ...
   } @ inputs:
   {
-    nixosConfigurations.sirius-nixos = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.sirius = nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs; };
       modules = [
         home-manager.nixosModules.home-manager
-        ./devices/sirius-nixos/configuration.nix
+        ./devices/sirius/configuration.nix
       ];
     };
     

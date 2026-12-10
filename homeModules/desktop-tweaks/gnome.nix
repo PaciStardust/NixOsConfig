@@ -82,7 +82,7 @@
         ];
         favorite-apps = [
           "signal.desktop"
-          "discord.desktop"
+          "equibop.desktop"
           "librewolf.desktop"
           "spotify.desktop"
           "tutanota-desktop.desktop"

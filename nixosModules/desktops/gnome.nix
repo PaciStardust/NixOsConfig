@@ -36,6 +36,8 @@
       # Themes the apps
       qgnomeplatform
       qgnomeplatform-qt6
+
+      gparted
     ];
   };
 }

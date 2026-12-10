@@ -173,12 +173,6 @@
             sha256 = "oZu0s9twZ/KXgazOuJrkr8t5uswRVqkJu1snUD63tk8=";
           }
           {
-            name = "sqlite-viewer";
-            publisher = "qwtel";
-            version = "26.9.1";
-            sha256 = "0/EW76Pe0LY6w7kfWX0Ka0kvPbMvNySsUj2pfdfHrdA=";
-          }
-          {
             name = "vscode-conventional-commits";
             publisher = "vivaxy";
             version = "1.31.0";

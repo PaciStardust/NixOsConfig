@@ -38,6 +38,10 @@
       qgnomeplatform-qt6
 
       gparted
+      gnome-terminal
+    ];
+    environment.gnome.excludePackages = with pkgs; [ 
+      gnome-console 
     ];
   };
 }

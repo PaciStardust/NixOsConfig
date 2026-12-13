@@ -35,6 +35,7 @@ in {
       pkgs.oscavmgr
       pkgs.motoc
       pkgs.wayvr
+      pkgs.obah
       vr-mode
     ];
 

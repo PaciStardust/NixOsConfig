@@ -1,11 +1,13 @@
 {
   pkgs,
+  inputs,
   ... 
 }:{
   imports =
   [ 
     ../../nixosModules
     ./hardware-configuration.nix
+    inputs.nixos-hardware.nixosModules.msi-b550-tomahawk
   ];
 
   networking.hostName = "sagittarius";

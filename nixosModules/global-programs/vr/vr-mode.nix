@@ -2,29 +2,39 @@
 { pkgs, lib, ... }:
 let
   s_calibration = pkgs.writeShellScriptBin "calibration" ''
+    cd ~
+    mkdir -p .local/share/monado
+    cd .local/share/monado
     ${pkgs.motoc}/bin/motoc continue
     echo "\n---\nExited with code: $?\n---\n"
     read -p "Press enter to exit"
   '';
   s_overlay = pkgs.writeShellScriptBin "overlay" ''
+    cd ~
+    mkdir -p .local/share/monado
+    cd .local/share/monado
     ${lib.getExe pkgs.wayvr} --replace
     echo "\n---\nExited with code: $?\n---\n"
     read -p "Press enter to exit"
   '';
-  s_vrcft = pkgs.writeShellScriptBin "vrcft" ''
-    ${lib.getExe pkgs.oscavmgr} openxr
-    echo "\n---\nExited with code: $?\n---\n"
-    read -p "Press enter to exit"
-  '';
+  # s_vrcft = pkgs.writeShellScriptBin "vrcft" ''
+  #   cd ~
+  #   mkdir -p .local/share/monado
+  #   cd .local/share/monado
+  #   ${lib.getExe pkgs.oscavmgr} openxr
+  #   echo "\n---\nExited with code: $?\n---\n"
+  #   read -p "Press enter to exit"
+  # '';
 
   c_runInTerm = pkgs.writeShellScriptBin "runInTerm" ''
+    cd ~
+    mkdir -p .local/share/monado
+    cd .local/share/monado
     echo Launching services...
     sleep 0.1
     ${pkgs.gnome-terminal}/bin/gnome-terminal --tab --title=VR-Calibration -- ${s_calibration}/bin/calibration
     sleep 0.1
     ${pkgs.gnome-terminal}/bin/gnome-terminal --tab --title=VR-Overlay -- ${s_overlay}/bin/overlay
-    sleep 0.1
-    ${pkgs.gnome-terminal}/bin/gnome-terminal --tab --title=VR-FaceTracking -- ${s_vrcft}/bin/vrcft
     sleep 0.1
     echo "Done!"
     read -p "Press enter to exit"
@@ -46,8 +56,8 @@ pkgs.stdenv.mkDerivation {
     c_runInTerm
     s_calibration
     s_overlay
-    s_vrcft
-    oscavmgr
+    # s_vrcft
+    # oscavmgr
   ];
 
   installPhase = ''

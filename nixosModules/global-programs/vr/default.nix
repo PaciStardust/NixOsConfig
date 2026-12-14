@@ -28,6 +28,11 @@ in {
       XRT_OPOSITOR_COMPUTE = "1";
       WMR_HANDTRACKING = "0";
     };
+    systemd.user.services.monado.environment = {
+      STEAMVR_LH_ENABLE = "1";
+      XRT_OPOSITOR_COMPUTE = "1";
+      WMR_HANDTRACKING = "0";
+    };
 
     environment.systemPackages = [
       pkgs.android-tools
@@ -69,6 +74,10 @@ in {
         };
       };
     };
+
+    hardware.graphics.extraPackages = with pkgs; [
+      monado-vulkan-layers
+    ];
 
     # Clicking "applications" crashes in wlx-overlay-s because too many files
     # This is an attempt at fixing

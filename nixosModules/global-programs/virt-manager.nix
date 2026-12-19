@@ -8,12 +8,12 @@
   
   config = lib.mkIf config.strdst-global-programs.virt-manager.enable {
     environment.systemPackages = with pkgs; [
-      virt-manager
       virt-viewer
       qemu_full
-      libvirt
       guestfs-tools
       edk2-uefi-shell
     ];
+    virtualisation.libvirtd.enable = true;
+    programs.virt-manager.enable = true;
   };
 }

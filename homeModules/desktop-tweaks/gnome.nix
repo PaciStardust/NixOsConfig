@@ -190,6 +190,9 @@
         active-view = "week";
       };
 
+      "/org/gnome/shell/extensions/just-perfection" = {
+        notification-banner-position = 5;
+      };
     };
   };
 }

@@ -116,6 +116,7 @@
           ms-python.black-formatter
           ms-python.vscode-python-envs
           oderwat.indent-rainbow
+          vadimcn.vscode-lldb
         ]
         ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
           {
